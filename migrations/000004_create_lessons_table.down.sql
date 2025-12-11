@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS lessons;
+DROP TYPE IF EXISTS content_type;

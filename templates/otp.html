@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email - OTP</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .content p {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+        }
+        .otp-box {
+            background-color: #f7fafc;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .otp-code {
+            font-size: 42px;
+            font-weight: 700;
+            color: #667eea;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        .otp-label {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .warning {
+            background-color: #fff5f5;
+            border-left: 4px solid #fc8181;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning p {
+            color: #742a2a;
+            margin: 0;
+            font-size: 14px;
+        }
+        .footer {
+            background-color: #f7fafc;
+            padding: 30px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .expiry-info {
+            background-color: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .expiry-info p {
+            color: #2c5282;
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Verify Your Email</h1>
+        </div>
+        <div class="content">
+            <p>Hello {{.Name}},</p>
+            <p>You requested a One-Time Password (OTP) to {{.Purpose}}. Please use the code below to complete your verification:</p>
+            
+            <div class="otp-box">
+                <div class="otp-code">{{.OTP}}</div>
+                <div class="otp-label">Your Verification Code</div>
+            </div>
+
+            <div class="expiry-info">
+                <p><strong>⏰ This code will expire in {{.ExpiryMinutes}} minutes.</strong></p>
+            </div>
+
+            <p>Enter this code on the verification page to proceed. If you didn't request this code, please ignore this email.</p>
+
+            <div class="warning">
+                <p><strong>⚠️ Security Notice:</strong> Never share this code with anyone. Our team will never ask for your OTP.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>This is an automated message from <strong>{{.AppName}}</strong></p>
+            <p>If you have any questions, please contact us at <a href="mailto:support@yourdomain.com">support@yourdomain.com</a></p>
+            <p style="margin-top: 20px; font-size: 12px; color: #a0aec0;">
+                © 2025 {{.AppName}}. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

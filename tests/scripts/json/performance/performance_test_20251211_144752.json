@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-12-11 14:47:51",
+  "baseline_tests": {
+    "Health": 22,
+    "ListCourses": 27
+  },
+  "concurrency_tests": {
+    "Level_10": {
+      "total_requests": 10,
+      "successful_requests": 10,
+      "failed_requests": 0,
+      "avg_response_time_ms": 31.2,
+      "requests_per_second": 211.07288346666104
+    },
+    "Level_100": {
+      "total_requests": 100,
+      "successful_requests": 100,
+      "failed_requests": 0,
+      "avg_response_time_ms": 120.37,
+      "requests_per_second": 463.2838299118278
+    },
+    "Level_50": {
+      "total_requests": 50,
+      "successful_requests": 50,
+      "failed_requests": 0,
+      "avg_response_time_ms": 54.94,
+      "requests_per_second": 506.7632625013429
+    }
+  },
+  "cache_effectiveness": {
+    "cache_miss_time_ms": 6,
+    "cache_hit_avg_time_ms": 5.9,
+    "improvement_percent": 1.6666666666666607
+  }
+}

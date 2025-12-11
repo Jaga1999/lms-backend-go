@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Enrollment Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .content p {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+        }
+        .course-card {
+            background-color: #f7fafc;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #48bb78;
+        }
+        .course-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0 0 10px 0;
+        }
+        .course-meta {
+            color: #718096;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .course-meta strong {
+            color: #4a5568;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .footer {
+            background-color: #f7fafc;
+            padding: 30px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #48bb78;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Enrollment Confirmed!</h1>
+        </div>
+        <div class="content">
+            <p>Hi {{.StudentName}},</p>
+            <p>Great news! You've successfully enrolled in the following course:</p>
+            
+            <div class="course-card">
+                <div class="course-title">{{.CourseTitle}}</div>
+                <div class="course-meta"><strong>Instructor:</strong> {{.InstructorName}}</div>
+                <div class="course-meta"><strong>Level:</strong> {{.CourseLevel}}</div>
+                <div class="course-meta"><strong>Duration:</strong> {{.CourseDuration}}</div>
+                <div class="course-meta"><strong>Enrolled on:</strong> {{.EnrollmentDate}}</div>
+            </div>
+
+            <p>You can now start learning at your own pace. Access your course materials, track your progress, and engage with the content whenever you're ready.</p>
+
+            <div style="text-align: center;">
+                <a href="{{.CourseURL}}" class="cta-button">Start Learning</a>
+            </div>
+
+            <p>Happy learning! 🎓</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated message from <strong>{{.AppName}}</strong></p>
+            <p>Need help? Contact us at <a href="mailto:support@yourdomain.com">support@yourdomain.com</a></p>
+            <p style="margin-top: 20px; font-size: 12px; color: #a0aec0;">
+                © 2025 {{.AppName}}. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

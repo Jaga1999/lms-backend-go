@@ -1,0 +1,56 @@
+name: lms_backend_test
+
+services:
+  postgres-test:
+    container_name: lms-postgres-test
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: lmsuser
+      POSTGRES_PASSWORD: lmspassword
+      POSTGRES_DB: lms_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-test-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U lmsuser -d lms_test" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lms-network
+
+  redis-test:
+    container_name: lms-redis-test
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-test-data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - lms-network
+
+  mailhog-test:
+    container_name: lms-mailhog-test
+    image: mailhog/mailhog
+    ports:
+      - "1026:1025" # SMTP
+      - "8026:8025" # Web UI
+    networks:
+      - lms-network
+
+volumes:
+  postgres-test-data:
+  redis-test-data:
+
+
+networks:
+  lms-network:
+    driver: bridge

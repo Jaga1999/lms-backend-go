@@ -1,0 +1,7 @@
+DROP INDEX IF EXISTS idx_lessons_media;
+
+ALTER TABLE lessons DROP COLUMN IF EXISTS duration;
+ALTER TABLE lessons DROP COLUMN IF EXISTS file_size;
+ALTER TABLE lessons DROP COLUMN IF EXISTS media_type;
+ALTER TABLE lessons DROP COLUMN IF EXISTS media_public_id;
+ALTER TABLE lessons DROP COLUMN IF EXISTS media_url;

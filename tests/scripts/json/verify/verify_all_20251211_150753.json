@@ -1,0 +1,98 @@
+{
+  "timestamp": "2025-12-11 15:07:51",
+  "total_tests": 10,
+  "passed_tests": 9,
+  "failed_tests": 1,
+  "test_results": [
+    {
+      "name": "Register Student",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/register",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Login Student",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Register Instructor",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/register",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Login Instructor",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "List Courses",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Create Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Get Course",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/4",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Enroll in Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/enrollments",
+      "expected_status": 201,
+      "actual_status": 400,
+      "passed": false,
+      "role": "Student"
+    },
+    {
+      "name": "My Enrollments",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/enrollments/my",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Delete Course",
+      "method": "DELETE",
+      "url": "http://localhost:8080/api/v1/courses/4",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Instructor"
+    }
+  ]
+}

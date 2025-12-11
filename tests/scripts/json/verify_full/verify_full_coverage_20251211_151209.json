@@ -1,0 +1,233 @@
+{
+  "timestamp": "2025-12-11 15:12:08",
+  "total_tests": 25,
+  "passed_tests": 25,
+  "failed_tests": 0,
+  "test_results": [
+    {
+      "name": "Register Student",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/register",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Register Duplicate",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/register",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Login Student",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Login Wrong Pass",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "expected_status": 401,
+      "actual_status": 401,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Register Instructor",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/register",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Login Instructor",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "List Courses",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Create Course (Student)",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Create Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Create Invalid Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/courses",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Get Course",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Get Missing Course",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/999999",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true,
+      "role": "Public"
+    },
+    {
+      "name": "Update Course",
+      "method": "PUT",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Update Course (Student)",
+      "method": "PUT",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "List My Courses",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/my",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "List My Courses (Student)",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/my",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Enroll in Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/enrollments",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Enroll Duplicate",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/enrollments",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Enroll Missing Course",
+      "method": "POST",
+      "url": "http://localhost:8080/api/v1/enrollments",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "My Enrollments",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/enrollments/my",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Course Enrollments",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/7/enrollments",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Course Enrollments (Student)",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/7/enrollments",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Delete Course (Student)",
+      "method": "DELETE",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true,
+      "role": "Student"
+    },
+    {
+      "name": "Delete Course",
+      "method": "DELETE",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true,
+      "role": "Instructor"
+    },
+    {
+      "name": "Get Deleted Course",
+      "method": "GET",
+      "url": "http://localhost:8080/api/v1/courses/7",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true,
+      "role": "Public"
+    }
+  ]
+}

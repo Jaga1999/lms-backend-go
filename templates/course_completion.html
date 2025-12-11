@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Completed!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: #ffffff;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        .trophy {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .content p {
+            color: #4a5568;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+        }
+        .stats-box {
+            background-color: #f7fafc;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .stat:last-child {
+            border-bottom: none;
+        }
+        .stat-label {
+            color: #718096;
+            font-weight: 500;
+        }
+        .stat-value {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        .footer {
+            background-color: #f7fafc;
+            padding: 30px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="trophy">🏆</div>
+            <h1>Congratulations!</h1>
+            <p style="margin: 10px 0 0 0; opacity: 0.9;">You've completed the course</p>
+        </div>
+        <div class="content">
+            <p>Hi {{.StudentName}},</p>
+            <p>Amazing work! You've successfully completed <strong>{{.CourseTitle}}</strong>. This is a significant achievement and we're proud of your dedication to learning.</p>
+            
+            <div class="stats-box">
+                <div class="stat">
+                    <span class="stat-label">Course Duration</span>
+                    <span class="stat-value">{{.CourseDuration}}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Lessons Completed</span>
+                    <span class="stat-value">{{.LessonsCompleted}}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Time Spent</span>
+                    <span class="stat-value">{{.TimeSpent}}</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Completion Date</span>
+                    <span class="stat-value">{{.CompletionDate}}</span>
+                </div>
+            </div>
+
+            <p>Your certificate of completion is ready! Download it now and share your achievement with the world.</p>
+
+            <div style="text-align: center;">
+                <a href="{{.CertificateURL}}" class="cta-button">Download Certificate</a>
+            </div>
+
+            <p>Keep up the great work and continue your learning journey with our other courses!</p>
+        </div>
+        <div class="footer">
+            <p>This is an automated message from <strong>{{.AppName}}</strong></p>
+            <p style="margin-top: 20px; font-size: 12px; color: #a0aec0;">
+                © 2025 {{.AppName}}. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
