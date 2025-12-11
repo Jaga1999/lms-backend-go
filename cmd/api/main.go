@@ -21,6 +21,7 @@ import (
 	"github.com/Jaga1999/lms-backend/pkg/database"
 	"github.com/Jaga1999/lms-backend/pkg/email"
 	"github.com/Jaga1999/lms-backend/pkg/logger"
+	"github.com/Jaga1999/lms-backend/pkg/storage"
 	"go.uber.org/zap"
 )
 
@@ -90,6 +91,8 @@ func main() {
 	userRepo := postgres.NewUserRepository(db)
 	courseRepo := postgres.NewCourseRepository(db)
 	enrollmentRepo := postgres.NewEnrollmentRepository(db)
+	mediaRepo := postgres.NewMediaRepository(db)
+	mediaAnalyticsRepo := postgres.NewMediaAnalyticsRepository(db)
 
 	// Initialize services
 	emailService := email.NewEmailService(
@@ -105,13 +108,40 @@ func main() {
 	courseService := service.NewCourseService(courseRepo, userRepo, cacheService)
 	enrollmentService := service.NewEnrollmentService(enrollmentRepo, courseRepo, userRepo)
 
+	// Initialize Cloudinary service
+	cloudinaryService, err := storage.NewCloudinaryService(
+		os.Getenv("CLOUDINARY_CLOUD_NAME"),
+		os.Getenv("CLOUDINARY_API_KEY"),
+		os.Getenv("CLOUDINARY_API_SECRET"),
+	)
+	if err != nil {
+		logger.Warn("Failed to initialize Cloudinary, media upload will not be available",
+			zap.Error(err),
+		)
+		cloudinaryService = nil
+	} else {
+		logger.Info("Cloudinary initialized successfully")
+	}
+
+	// Initialize media service (only if Cloudinary is available)
+	var mediaService *service.MediaService
+	if cloudinaryService != nil {
+		mediaService = service.NewMediaService(mediaRepo, mediaAnalyticsRepo, cloudinaryService)
+	}
+
 	// Initialize handlers
 	authHandler := handler.NewAuthHandler(authService)
 	courseHandler := handler.NewCourseHandler(courseService)
 	enrollmentHandler := handler.NewEnrollmentHandler(enrollmentService)
 
+	// Initialize media handler (only if media service is available)
+	var mediaHandler *handler.MediaHandler
+	if mediaService != nil {
+		mediaHandler = handler.NewMediaHandler(mediaService)
+	}
+
 	// Setup router
-	router := setupRouter(cfg, authHandler, courseHandler, enrollmentHandler)
+	router := setupRouter(cfg, authHandler, courseHandler, enrollmentHandler, mediaHandler)
 
 	// Create HTTP server
 	srv := &http.Server{
@@ -148,7 +178,7 @@ func main() {
 	logger.Info("Server exited")
 }
 
-func setupRouter(cfg *config.Config, authHandler *handler.AuthHandler, courseHandler *handler.CourseHandler, enrollmentHandler *handler.EnrollmentHandler) *gin.Engine {
+func setupRouter(cfg *config.Config, authHandler *handler.AuthHandler, courseHandler *handler.CourseHandler, enrollmentHandler *handler.EnrollmentHandler, mediaHandler *handler.MediaHandler) *gin.Engine {
 	if cfg.App.Environment == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
@@ -200,6 +230,15 @@ func setupRouter(cfg *config.Config, authHandler *handler.AuthHandler, courseHan
 			protected.POST("/enrollments", enrollmentHandler.EnrollInCourse)
 			protected.GET("/enrollments/my", enrollmentHandler.GetMyEnrollments)
 
+			// Media routes (if available)
+			if mediaHandler != nil {
+				// Get media and streaming URLs (students)
+				protected.GET("/media/:id", mediaHandler.GetMedia)
+				protected.GET("/media/:id/stream", mediaHandler.GetStreamingURLs)
+				protected.POST("/media/:id/track", mediaHandler.TrackProgress)
+				protected.GET("/media/:id/progress", mediaHandler.GetUserProgress)
+			}
+
 			// Instructor routes
 			instructor := protected.Group("")
 			instructor.Use(middleware.RequireInstructor())
@@ -209,6 +248,13 @@ func setupRouter(cfg *config.Config, authHandler *handler.AuthHandler, courseHan
 				instructor.DELETE("/courses/:id", courseHandler.DeleteCourse)
 				instructor.GET("/courses/my", courseHandler.ListInstructorCourses)
 				instructor.GET("/courses/:id/enrollments", enrollmentHandler.GetCourseEnrollments)
+
+				// Media upload and management (instructors only)
+				if mediaHandler != nil {
+					instructor.POST("/lessons/:id/media", mediaHandler.UploadLessonMedia)
+					instructor.DELETE("/media/:id", mediaHandler.DeleteMedia)
+					instructor.GET("/media/:id/analytics", mediaHandler.GetMediaAnalytics)
+				}
 			}
 		}
 	}

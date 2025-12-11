@@ -46,7 +46,10 @@ Create a **production-ready**, **scalable**, and **maintainable** backend system
 - ✅ **Course Management** - Create, update, delete courses with rich metadata
 - ✅ **Enrollment System** - Student enrollment with progress tracking
 - ✅ **Content Delivery** - Lessons, materials, and structured learning paths
+- ✅ **Media Upload** - Videos, PDFs, images with cloud storage (Cloudinary)
+- ✅ **Video Streaming** - HLS/DASH adaptive streaming with CDN delivery
 - ✅ **Progress Tracking** - Monitor student progress and completion
+- ✅ **Watch Analytics** - Track video watch time and completion rates
 
 ### Technical Features
 - 🔐 **JWT Authentication** - Secure token-based auth with refresh tokens
@@ -67,6 +70,15 @@ Create a **production-ready**, **scalable**, and **maintainable** backend system
 - 🌐 **CORS Support** - Cross-origin resource sharing
 - 📝 **Input Validation** - Request validation and sanitization
 - 🔒 **SQL Injection Prevention** - Parameterized queries
+
+### Media & Storage
+- ☁️ **Cloud Storage** - Cloudinary integration for file uploads
+- 🎥 **Video Streaming** - HLS/DASH adaptive bitrate streaming
+- 📹 **Multiple Formats** - Support for 1080p, 720p, 480p, 360p
+- 📄 **Document Upload** - PDF, DOC, PPT support
+- 🖼️ **Image Optimization** - Automatic format conversion and compression
+- 🔐 **Secure URLs** - Signed URLs with expiration
+- 📊 **Watch Analytics** - Track video completion and watch time
 
 ---
 
@@ -138,6 +150,7 @@ Comprehensive documentation is available in the following guides:
 | **Gin** | 1.9+ | High-performance HTTP framework |
 | **PostgreSQL** | 15 | Primary database |
 | **Redis** | 7 | Caching and session storage |
+| **Cloudinary** | Latest | Cloud storage & video streaming |
 | **Docker** | Latest | Containerization |
 
 ### Libraries & Tools

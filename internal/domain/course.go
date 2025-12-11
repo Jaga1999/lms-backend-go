@@ -6,18 +6,19 @@ import (
 
 // Course represents a course in the LMS
 type Course struct {
-	ID           int64     `json:"id" db:"id"`
-	Title        string    `json:"title" db:"title" validate:"required,min=3,max=200"`
-	Description  string    `json:"description" db:"description" validate:"required,min=10"`
-	InstructorID int64     `json:"instructor_id" db:"instructor_id" validate:"required"`
-	Instructor   *User     `json:"instructor,omitempty" db:"-"`
-	IsPublished  bool      `json:"is_published" db:"is_published"`
-	Duration     int       `json:"duration" db:"duration"` // Duration in minutes
-	Level        string    `json:"level" db:"level" validate:"oneof=beginner intermediate advanced"`
-	Category     string    `json:"category" db:"category" validate:"required"`
-	ThumbnailURL string    `json:"thumbnail_url" db:"thumbnail_url"`
-	CreatedAt    time.Time `json:"created_at" db:"created_at"`
-	UpdatedAt    time.Time `json:"updated_at" db:"updated_at"`
+	ID                int64     `json:"id" db:"id"`
+	Title             string    `json:"title" db:"title" validate:"required,min=3,max=200"`
+	Description       string    `json:"description" db:"description" validate:"required,min=10"`
+	InstructorID      int64     `json:"instructor_id" db:"instructor_id" validate:"required"`
+	Instructor        *User     `json:"instructor,omitempty" db:"-"`
+	IsPublished       bool      `json:"is_published" db:"is_published"`
+	Duration          int       `json:"duration" db:"duration"` // Duration in minutes
+	Level             string    `json:"level" db:"level" validate:"oneof=beginner intermediate advanced"`
+	Category          string    `json:"category" db:"category" validate:"required"`
+	ThumbnailURL      string    `json:"thumbnail_url" db:"thumbnail_url"`
+	ThumbnailPublicID string    `json:"thumbnail_public_id" db:"thumbnail_public_id"`
+	CreatedAt         time.Time `json:"created_at" db:"created_at"`
+	UpdatedAt         time.Time `json:"updated_at" db:"updated_at"`
 }
 
 // CreateCourseRequest represents the request to create a new course
